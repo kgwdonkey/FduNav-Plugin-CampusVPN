@@ -1,0 +1,9 @@
+{
+  "apiVersion": 2,
+  "id": "io.github.kgwdonkey.campus-vpn",
+  "name": "校园网 VPN",
+  "version": "1.0.0",
+  "description": "用复旦 WebVPN 访问 FduNav 已接入的校园服务。默认包含树洞和课评，可单独关闭。需要支持校园网连接管理权限的 API 2 桌面端。",
+  "campusAccess": ["vpn"],
+  "pages": [{"id": "network", "title": "校园网 VPN", "entry": "index.html", "icon": "monitor"}]
+}

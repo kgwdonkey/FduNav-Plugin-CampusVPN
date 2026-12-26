@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>校园网 VPN</title>
+<link rel="stylesheet" href="vpn.css">
+<script src="vpn.js" defer></script>
+</head>
+<body>
+<main>
+<header><h1>校园网 VPN</h1><button id="refresh" type="button" disabled>刷新状态</button></header>
+<section class="status">
+<div class="row">
+<svg class="network" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M24 4c-5 5-10 6-16 7v11c0 10 6 18 16 22 10-4 16-12 16-22V11c-6-1-11-2-16-7Z"/>
+<path d="M14 21q10-9 20 0M18 25q6-5 12 0M23 30h2"/></svg>
+<div><h2 id="state" aria-live="polite">读取连接状态…</h2><div class="sub" id="detail">复旦大学 WebVPN</div></div>
+</div>
+<div class="actions"><button id="connect" class="primary" disabled>连接校园网</button><button id="check" disabled>检测连接</button><button id="logout" disabled>断开</button></div>
+</section>
+<div id="error" role="alert" hidden></div>
+<fieldset><legend>访问方式</legend>
+<div class="options">
+<label><input type="radio" name="mode" value="force" checked disabled><span><strong>仅本应用走校园网</strong><small>已接入的校园查询统一走 WebVPN。认证失效后暂停查询，其他应用不受影响。</small></span></label>
+<label><input type="radio" name="mode" value="auto" disabled><span><strong>自动分流</strong><small>内网专用地址走 WebVPN。其他校园查询优先直连，遇到超时等网络错误再切换。</small></span></label>
+</div></fieldset>
+<section class="routing"><h2>流量范围</h2>
+<div class="route"><strong>校园服务插件</strong><span>成绩与绩点、空教室、寝室用电、校园卡流水、就餐指数、校车</span></div>
+<div class="route"><strong>主程序查询</strong><span>课表、考试、校园卡余额、在馆人数、eLearning 作业、已接入的校内通知正文</span></div>
+<div class="route"><strong>旦挞社区</strong><span><label class="community"><input id="community" type="checkbox" aria-describedby="community-state" checked disabled>树洞与课评随本应用走校园网</label><small id="community-state" aria-live="polite"></small></span></div>
+<div class="route"><strong>保留原有连接</strong><span>插件市场与更新、模型、邮箱、外部网页及其他应用</span></div>
+</section>
+<footer>请在独立的学校认证窗口登录。切换复旦账号或退出 FduNav 后需要重新连接。</footer>
+</main>
+</body></html>

@@ -1,0 +1,61 @@
+* { box-sizing: border-box }
+:root {
+    --page-width: 62rem;
+    --mode-width: 14rem;
+    --route-width: 10rem;
+    --status-size: 3rem;
+}
+body {
+    margin: 0;
+    font: var(--font-size-sm)/var(--line-height-normal) var(--font-family-sans);
+    color: var(--color-text-primary);
+    background: var(--color-bg-surface);
+    overflow-wrap: anywhere;
+}
+main { max-width: var(--page-width); margin: auto; padding: var(--panel-padding); display: grid; gap: var(--space-5) }
+header, .status, .row, .actions, label, .route { display: flex; align-items: center; gap: var(--space-3) }
+header, .status { justify-content: space-between; flex-wrap: wrap }
+h1, h2, fieldset, legend { padding: 0; margin: 0; border: none; font-weight: var(--font-weight-semibold) }
+h1 { font-size: var(--font-size-2xl) }
+h2, legend { font-size: var(--font-size-md) }
+.status h2 { font-size: var(--font-size-lg) }
+.actions { flex-wrap: wrap; gap: var(--space-2) }
+button {
+    cursor: pointer; min-height: var(--size-control-sm); padding: var(--space-1) var(--space-3);
+    font: inherit; font-weight: var(--font-weight-medium);
+    border: var(--border-width) solid var(--color-border-default); border-radius: var(--button-radius);
+    background: transparent; color: inherit;
+}
+button:hover:enabled, label:hover { background: var(--color-bg-hover) }
+button:disabled { color: var(--color-text-disabled); cursor: default }
+button.primary:enabled { background: var(--color-accent); color: var(--color-on-accent); border-color: transparent }
+button.primary:hover:enabled { background: var(--color-accent-hover) }
+:focus-visible { outline: var(--focus-width) solid var(--color-accent); outline-offset: var(--focus-offset) }
+.status, .routing, label { border: var(--border-width) solid var(--color-border-default); border-radius: var(--panel-radius); padding: var(--space-4); background: transparent }
+.network { width: var(--status-size); height: var(--status-size); color: var(--color-icon-muted); flex: none }
+[data-state=online] .network { color: var(--color-success) }
+[data-state=waiting] .network { color: var(--color-accent) }
+small, .sub, .route span, footer { font-size: var(--font-size-sm); color: var(--color-text-secondary); font-weight: var(--font-weight-regular) }
+.sub, small { display: block; margin-top: var(--space-1) }
+#error { color: var(--color-danger); border-left: var(--focus-width) solid currentColor; padding-left: var(--space-3) }
+fieldset { min-width: 0 }
+.options { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--mode-width)), 1fr)); margin-top: var(--space-3) }
+label { cursor: pointer; align-items: flex-start; gap: var(--space-2) }
+label:has(:checked) { border-color: var(--color-accent) }
+input { accent-color: var(--color-accent); margin: var(--space-1) 0 0; flex: none; width: var(--size-icon-sm); height: var(--size-icon-sm) }
+strong { font-weight: var(--font-weight-semibold) }
+.route { margin-top: var(--space-3); border-top: var(--border-width) solid var(--color-border-subtle); padding-top: var(--space-3); align-items: baseline; flex-wrap: wrap; gap: var(--space-1) }
+.route strong { flex: 0 0 var(--route-width) }
+.route span { flex: 1 1 var(--mode-width) }
+.route label.community { padding: 0; border: none; background: transparent; color: var(--color-text-primary) }
+.community { font-weight: var(--font-weight-semibold) }
+#community-state { margin-top: var(--space-2) }
+.route span { min-width: 0 }
+main { grid-template-columns: minmax(0, 1fr) }
+.row { min-width: 0 }
+@media (max-width: 32rem) {
+    .actions { width: 100% }
+    .actions button { flex: 1 0 auto }
+}
+.route label:has(:disabled) { cursor: default; color: var(--color-text-secondary) }
+footer { font-size: var(--font-size-xs) }
