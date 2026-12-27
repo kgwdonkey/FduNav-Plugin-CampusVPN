@@ -14,7 +14,8 @@ const sdk = {
     'Microsoft.Web.WebView2.Core.dll': 'lib/net462/Microsoft.Web.WebView2.Core.dll',
     'Microsoft.Web.WebView2.WinForms.dll': 'lib/net462/Microsoft.Web.WebView2.WinForms.dll',
     'WebView2Loader.dll': 'runtimes/win-x64/native/WebView2Loader.dll',
-    'Microsoft.Web.WebView2.LICENSE.txt': 'LICENSE.txt'
+    'Microsoft.Web.WebView2.LICENSE.txt': 'LICENSE.txt',
+    'Microsoft.Web.WebView2.NOTICE.txt': 'NOTICE.txt'
 }
 export const helperFiles = ['CampusSession.exe', ...Object.keys(sdk)].map(name => 'native/' + name)
 
