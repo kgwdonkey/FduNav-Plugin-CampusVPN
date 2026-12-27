@@ -65,7 +65,7 @@ for (const input of Object.keys(backend.metafile.inputs)) {
         .find(name => existsSync(join(dir, name)))
     if (!file) assert.equal(key, 'boolbase 1.0.0')
     const notice = file ? readFileSync(join(dir, file), 'utf8').trim() :
-        [info.author, info.homepage, 'SPDX-License-Identifier: ' + info.license].join('\n')
+        read('licenses/boolbase-1.0.0.txt').toString().trim()
     licenses.set(key, key + '\n\n' + notice)
 }
 writeFileSync(join(dist, 'THIRD-PARTY-LICENSES.txt'), [...licenses.values()].sort().join('\n\n') + '\n')
