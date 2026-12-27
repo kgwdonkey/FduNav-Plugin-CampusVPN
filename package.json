@@ -1,19 +1,25 @@
 {
   "name": "fdunav-plugin-campus-vpn",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "AGPL-3.0-only",
   "type": "module",
-  "engines": {"node": ">=24"},
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "typecheck": "node scripts/build.mjs --typecheck",
     "build": "node scripts/build.mjs",
     "package": "node scripts/build.mjs --package",
-    "test": "npm run package && node tests/ui.cjs"
+    "test": "npm run package && node --test tests/community.cjs tests/backend.cjs tests/native.cjs tests/sessions.cjs && node native/test.mjs && node tests/ui.cjs"
   },
   "devDependencies": {
+    "@types/node": "^24.19.5",
     "esbuild": "0.28.2",
     "fflate": "0.8.4",
     "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "cheerio": "1.2.0"
   }
 }

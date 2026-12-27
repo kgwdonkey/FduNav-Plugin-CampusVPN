@@ -1,4 +1,5 @@
 * { box-sizing: border-box }
+[hidden] { display: none !important }
 :root {
     --page-width: 62rem;
     --mode-width: 14rem;
@@ -26,29 +27,29 @@ button {
     border: var(--border-width) solid var(--color-border-default); border-radius: var(--button-radius);
     background: transparent; color: inherit;
 }
-button:hover:enabled, label:hover { background: var(--color-bg-hover) }
+button:hover:enabled, .options label:hover { background: var(--color-bg-hover) }
 button:disabled { color: var(--color-text-disabled); cursor: default }
 button.primary:enabled { background: var(--color-accent); color: var(--color-on-accent); border-color: transparent }
 button.primary:hover:enabled { background: var(--color-accent-hover) }
 :focus-visible { outline: var(--focus-width) solid var(--color-accent); outline-offset: var(--focus-offset) }
-.status, .routing, label { border: var(--border-width) solid var(--color-border-default); border-radius: var(--panel-radius); padding: var(--space-4); background: transparent }
+.status, .routing, .options label { border: var(--border-width) solid var(--color-border-default); border-radius: var(--panel-radius); padding: var(--space-4); background: transparent }
 .network { width: var(--status-size); height: var(--status-size); color: var(--color-icon-muted); flex: none }
 [data-state=online] .network { color: var(--color-success) }
 [data-state=waiting] .network { color: var(--color-accent) }
 small, .sub, .route span, footer { font-size: var(--font-size-sm); color: var(--color-text-secondary); font-weight: var(--font-weight-regular) }
 .sub, small { display: block; margin-top: var(--space-1) }
-#error { color: var(--color-danger); border-left: var(--focus-width) solid currentColor; padding-left: var(--space-3) }
+#error, #community-error { color: var(--color-danger); border-left: var(--focus-width) solid currentColor; padding-left: var(--space-3) }
 fieldset { min-width: 0 }
 .options { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--mode-width)), 1fr)); margin-top: var(--space-3) }
 label { cursor: pointer; align-items: flex-start; gap: var(--space-2) }
 label:has(:checked) { border-color: var(--color-accent) }
-input { accent-color: var(--color-accent); margin: var(--space-1) 0 0; flex: none; width: var(--size-icon-sm); height: var(--size-icon-sm) }
+input:is([type=radio],[type=checkbox]) { accent-color: var(--color-accent); margin: var(--space-1) 0 0; flex: none; width: var(--size-icon-sm); height: var(--size-icon-sm) }
 strong { font-weight: var(--font-weight-semibold) }
 .route { margin-top: var(--space-3); border-top: var(--border-width) solid var(--color-border-subtle); padding-top: var(--space-3); align-items: baseline; flex-wrap: wrap; gap: var(--space-1) }
 .route strong { flex: 0 0 var(--route-width) }
 .route span { flex: 1 1 var(--mode-width) }
-.route label.community { padding: 0; border: none; background: transparent; color: var(--color-text-primary) }
-.community { font-weight: var(--font-weight-semibold) }
+label.community { padding: 0; border: none; background: transparent; color: var(--color-text-primary) }
+.community { font-weight: var(--font-weight-semibold); margin-top: var(--space-3) }
 #community-state { margin-top: var(--space-2) }
 .route span { min-width: 0 }
 main { grid-template-columns: minmax(0, 1fr) }
@@ -57,5 +58,29 @@ main { grid-template-columns: minmax(0, 1fr) }
     .actions { width: 100% }
     .actions button { flex: 1 0 auto }
 }
-.route label:has(:disabled) { cursor: default; color: var(--color-text-secondary) }
+label:has(:disabled) { cursor: default; color: var(--color-text-secondary) }
 footer { font-size: var(--font-size-xs) }
+form, .switch { display: flex; gap: var(--space-3); align-items: flex-end; flex-wrap: wrap }
+form, #community-session, #reader, #community-error, #result-bar, article { margin-top: var(--space-3) }
+form label { display: grid; gap: var(--space-1); flex: 1 1 var(--mode-width); color: var(--color-text-secondary); min-width: 0; cursor: text }
+form input {
+    font: inherit; color: var(--color-text-primary); background: var(--color-bg-surface);
+    width: 100%; min-width: 0; min-height: var(--size-control-sm);
+    border: var(--border-width) solid var(--input-border); border-radius: var(--input-radius);
+    padding: var(--space-1) var(--space-3);
+}
+#community-status, #result-status { color: var(--color-text-secondary); font-size: var(--font-size-sm) }
+#community-status[data-active=true] { color: var(--color-success) }
+#community-session > .row, #result-bar { flex-wrap: wrap; justify-content: space-between }
+#result-bar:has(#result-status:empty):has(#back[hidden]) { display:none }
+#reader, article { padding-top: var(--space-3); border-top: var(--border-width) solid var(--color-border-subtle) }
+.switch { gap: var(--space-2) }
+.switch button[aria-pressed=true] { color: var(--color-accent); border-color: var(--color-accent); font-weight: var(--font-weight-semibold) }
+article h3 { margin: 0; font-size: var(--font-size-md); font-weight: var(--font-weight-semibold) }
+article p { margin: var(--space-2) 0; white-space: pre-wrap }
+article small { margin-top: var(--space-3) }
+@media (max-width: 32rem) {
+    form > button, form > label { width: 100% }
+    form label { flex: 1 1 100% }
+    main { gap: var(--space-4) }
+}

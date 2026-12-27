@@ -22,15 +22,42 @@
 <div id="error" role="alert" hidden></div>
 <fieldset><legend>访问方式</legend>
 <div class="options">
-<label><input type="radio" name="mode" value="force" checked disabled><span><strong>仅本应用走校园网</strong><small>已接入的校园查询统一走 WebVPN。认证失效后暂停查询，其他应用不受影响。</small></span></label>
-<label><input type="radio" name="mode" value="auto" disabled><span><strong>自动分流</strong><small>内网专用地址走 WebVPN。其他校园查询优先直连，遇到超时等网络错误再切换。</small></span></label>
+<label><input type="radio" name="mode" value="force" checked disabled><span><strong>仅本应用走校园网</strong><small>已接入的查询使用 WebVPN。认证失效时暂停这些查询。</small></span></label>
+<label><input type="radio" name="mode" value="auto" disabled><span><strong>自动分流</strong><small>内网专用资源走 WebVPN。其他已接入的校方查询可先尝试直连。</small></span></label>
 </div></fieldset>
 <section class="routing"><h2>流量范围</h2>
-<div class="route"><strong>校园服务插件</strong><span>成绩与绩点、空教室、寝室用电、校园卡流水、就餐指数、校车</span></div>
-<div class="route"><strong>主程序查询</strong><span>课表、考试、校园卡余额、在馆人数、eLearning 作业、已接入的校内通知正文</span></div>
-<div class="route"><strong>旦挞社区</strong><span><label class="community"><input id="community" type="checkbox" aria-describedby="community-state" checked disabled>树洞与课评随本应用走校园网</label><small id="community-state" aria-live="polite"></small></span></div>
-<div class="route"><strong>保留原有连接</strong><span>插件市场与更新、模型、邮箱、外部网页及其他应用</span></div>
+<div class="route"><strong>校园服务插件</strong><span>配套插件的校车、空教室、就餐指数、寝室用电、校园卡流水和成绩排名</span></div>
+<div class="route"><strong>主程序查询</strong><span>课表查询、校园卡余额、图书馆在馆人数。启用并登录下方社区后，还包括已接入的树洞列表、搜索、楼层及图片读取。</span></div>
+<div class="route"><strong>保留原有连接</strong><span>考试与作业同步、模型及其内部工具、邮箱、插件市场与下载、其他插件自行发起的请求、外部网页及其他应用</span></div>
 </section>
-<footer>请在独立的学校认证窗口登录。切换复旦账号或退出 FduNav 后需要重新连接。</footer>
+<section class="routing" aria-labelledby="community-title">
+<header><h2 id="community-title">旦挞社区</h2><span id="community-status" role="status"></span></header>
+<label class="community"><input id="community" type="checkbox" aria-describedby="community-state" checked disabled>树洞和课评随本应用走校园网</label>
+<small id="community-state"></small>
+<div id="community-form" hidden>
+<form id="login-form" autocomplete="off">
+<label for="email">旦挞邮箱<input id="email" type="email" maxlength="320" required autocomplete="off" spellcheck="false" disabled></label>
+<label for="password">旦挞密码<input id="password" type="password" maxlength="1024" required autocomplete="off" disabled></label>
+<button id="community-login" type="submit" class="primary" disabled>登录旦挞</button>
+</form>
+</div>
+<div id="community-session" hidden>
+<div class="row"><span id="session-detail" class="sub"></span><button id="community-logout" type="button" disabled>退出旦挞</button></div>
+<div id="reader" hidden>
+<div class="switch" role="group" aria-label="社区查询">
+<button id="tab-forum" type="button" aria-pressed="true">树洞</button>
+<button id="tab-review" type="button" aria-pressed="false">课评</button>
+</div>
+<form id="lookup-form" autocomplete="off">
+<label for="query"><span id="query-label">关键词（可选）</span><input id="query" type="search" maxlength="100" autocomplete="off" spellcheck="false" disabled></label>
+<button id="lookup" type="submit" class="primary" disabled>查看树洞</button>
+</form>
+<div id="result-bar" class="row"><span id="result-status" role="status"></span><button id="back" type="button" hidden>返回列表</button></div>
+<div id="results"></div>
+</div>
+</div>
+<div id="community-error" role="alert" hidden></div>
+</section>
+<footer>在独立的 WebView2 学校窗口中，请使用与主程序相同的复旦账号。切换账号或退出应用后需重新连接。</footer>
 </main>
 </body></html>

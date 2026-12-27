@@ -5,5 +5,5 @@
     "skipLibCheck": true, "allowImportingTsExtensions": true,
     "paths": {"@host/*": ["../FduNav-Desktop/src/*"]}
   },
-  "include": ["src"]
+  "include": ["src", "backend"]
 }
